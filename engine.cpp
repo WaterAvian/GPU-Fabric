@@ -1,40 +1,35 @@
-#include <functional>
-#include <iostream>
-#include <queue>
-#include <string_view>
-#include <vector>
-#include <string>
+#include "engine.hpp"
 
-class Time {
-    public:
-        int time;
-        int duration;
-        std::string event;
-};
-class TimeComparator {
-public:
-    bool operator()(const Time& t1, const Time& t2) {
-        return t1.time > t2.time; // Compare based on time
-    }
+Engine::Engine(){
+    totalTime = 0;
+    globalTime = 0;
 };
 
-int main(){
-    std::priority_queue<Time, std::vector<Time>, TimeComparator> time_line;
-    double total_time = 0.0;
+Event Engine::provideEvent(int d){
+    Event event = Event(this, globalTime, d);
+    return event;
+};
 
-    time_line.push({100, 1, "Packet B Arrives"});
-    time_line.push({10, 1, "Packet A Arrives"});
-    time_line.push({50, 1, "GPU Starts Up"});
+Event Engine::provideEvent(int d, std::function<void()> fn){
+    Event event = Event(this, globalTime, d, fn);
+    return event;
+};
 
-    while(!time_line.empty())
-    {
-        Time current_time = time_line.top();
-        std::cout << " Event: " << current_time.event << " for: " << current_time.duration << std::endl;
-        total_time += current_time.duration;
-        time_line.pop();
-    }
-
-    std::cout << "Total time: " << total_time << std::endl;
-    std::cin.get();
-    return 0;
+void Engine::queEvent(Event& event){
+    event.whenToExecute = event.whenOriginallyCalled + event.delay;
+    q.push(event);
 }
+
+void Engine::runEngine(){
+    while(!q.empty()){
+        while(q.top().whenToExecute == globalTime){
+            q.top().nextEventVoid();//pointer to function, which function? issue.
+            q.pop();
+        };
+        globalTime += 1;
+    };
+};
+
+int Engine::returnCurrentTime(){
+    return globalTime;
+};

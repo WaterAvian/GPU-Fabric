@@ -12,14 +12,13 @@ class Switch {
         int portUsed;
         int droppedPacket;
         int processTime;
-        Switch* myself;
         Link* link;
         std::vector<int> localSwitches; //switchID's
-        std::vector<int> ports;
+        std::vector<packet> ports;
 
         void receivePacket(packet p);
 
-        void processPackets(packet p);
+        void processPackets();
 
         void sendPacket(packet p);
 
@@ -27,6 +26,6 @@ class Switch {
 
         int respond_link_layer_discovery_protocol();
 
-    Switch(int prtCap, int prsTime, int ports, Link link);
+    Switch(Engine* m, int prtCap, int prsTime, int ports);
 
 };
