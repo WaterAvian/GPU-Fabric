@@ -14,9 +14,7 @@ class Switch {
         std::string myAddress;
         Link myLink;
         std::vector<int> localSwitches; //switchID's
-        std::queue<Packet> packets;
-
-        void receivePacket(Packet p);
+        std::queue<Packet> switchPacketsQueue;
 
         void processPackets();
 
@@ -31,9 +29,9 @@ class Switch {
 };
 
 class Link {
-    std::unordered_map<std::string, std::function<void(Packet)>> switches;
+    std::unordered_map<std::string, Switch> switches;
     public:
-        std::stack<Packet> ports;
+        std::stack<Packet> outGoingPackets;
         void transmit();
         void addSwitch(Switch& s);
     Link();
