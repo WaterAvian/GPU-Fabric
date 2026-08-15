@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-class packet {
+class Packet {
     public:
         Engine* master_engine;
         std::string sourceAddress;
@@ -11,6 +11,6 @@ class packet {
         int port;
         std::vector<char> data;
 
-        packet(std::string src, std::string dest, int p, std::vector<char> d);
+        Packet(std::string src, std::string dest, int p, std::vector<char> d);
 
 };
